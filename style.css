@@ -1,0 +1,380 @@
+/* =====================================================================
+   FONT KUSTOM — isi ini kalau kamu sudah punya file font di folder fonts/
+   =====================================================================
+   Contoh:
+   @font-face {
+     font-family: 'XLSMARTSans';
+     src: url('fonts/XLSMARTSans-Regular.woff2') format('woff2');
+     font-weight: 400;
+     font-style: normal;
+     font-display: swap;
+   }
+   @font-face {
+     font-family: 'XLSMARTSans';
+     src: url('fonts/XLSMARTSans-Bold.woff2') format('woff2');
+     font-weight: 700;
+     font-style: normal;
+     font-display: swap;
+   }
+   Lalu ganti --font-display / --font-body di :root di bawah.
+   ===================================================================== */
+
+:root {
+  /* ---- Palet warna resmi ---- */
+  --magenta: #e5005a;
+  --blue: #1e22aa;
+  --burgundy: #791548;
+  --soft-magenta: #fc9ac4;
+  --violet: #7431f5;
+  --lifender: #8083fa;
+  --white: #ffffff;
+  --light-gray: #d1d3d4;
+  --infinite: #0b0b3f;
+
+  --future-gradient: linear-gradient(160deg, var(--magenta) 0%, var(--violet) 55%, var(--blue) 100%);
+
+  /* ---- Token turunan ---- */
+  --bg: var(--infinite);
+  --bg-elevated: #131350;
+  --card-bg: #15154f;
+  --card-border: rgba(255, 255, 255, 0.08);
+  --text-primary: var(--white);
+  --text-secondary: rgba(255, 255, 255, 0.62);
+  --text-muted: rgba(255, 255, 255, 0.38);
+
+  --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', sans-serif;
+
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* subtle film-grain texture so the flat dark bg doesn't feel empty */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+a { color: inherit; text-decoration: none; }
+
+::selection { background: var(--magenta); color: var(--white); }
+
+/* ---------- Topbar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 32px;
+  background: rgba(11, 11, 63, 0.78);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--card-border);
+}
+
+.brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--future-gradient);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+.search-wrap {
+  flex: 1;
+  max-width: 480px;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon { position: absolute; left: 14px; color: var(--text-muted); }
+
+#searchInput {
+  width: 100%;
+  padding: 10px 16px 10px 40px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#searchInput::placeholder { color: var(--text-muted); }
+
+#searchInput:focus {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 3px rgba(116, 49, 245, 0.25);
+}
+
+.clock {
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  min-width: 52px;
+  text-align: right;
+}
+
+/* ---------- Chip nav ---------- */
+.chip-nav {
+  position: sticky;
+  top: 71px;
+  z-index: 19;
+  display: flex;
+  gap: 8px;
+  padding: 12px 32px;
+  overflow-x: auto;
+  background: rgba(11, 11, 63, 0.6);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--card-border);
+  scrollbar-width: none;
+}
+.chip-nav::-webkit-scrollbar { display: none; }
+
+.chip {
+  flex-shrink: 0;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: var(--bg-elevated);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.chip:hover { color: var(--text-primary); border-color: rgba(255,255,255,0.2); }
+
+.chip-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  padding: 72px 32px 56px;
+  max-width: 900px;
+  z-index: 1;
+}
+
+.hero-orb {
+  position: absolute;
+  top: -180px;
+  left: -120px;
+  width: 520px;
+  height: 520px;
+  background: var(--future-gradient);
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.35;
+  z-index: -1;
+  animation: drift 22s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(60px, 40px) scale(1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-orb { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+.hero-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--soft-magenta);
+  margin: 0 0 14px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 18px;
+}
+
+.grad-text {
+  background: var(--future-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-sub {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 480px;
+  margin: 0;
+}
+
+/* ---------- Sections ---------- */
+#sections { position: relative; z-index: 1; padding: 0 32px 40px; }
+
+.category {
+  margin-bottom: 44px;
+  scroll-margin-top: 130px;
+}
+
+.category-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.category-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+.category-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.category-count {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+.app-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.app-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255,255,255,0.22);
+  background: #191960;
+}
+
+.app-card:focus-visible {
+  outline: 2px solid var(--soft-magenta);
+  outline-offset: 2px;
+}
+
+.app-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--white);
+}
+
+.app-text { min-width: 0; }
+
+.app-name {
+  font-size: 14.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-desc {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 60px 20px;
+  font-size: 14px;
+}
+
+/* ---------- Footer ---------- */
+.foot {
+  padding: 24px 32px 40px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  position: relative;
+  z-index: 1;
+}
+
+.foot code {
+  background: var(--bg-elevated);
+  border: 1px solid var(--card-border);
+  padding: 2px 7px;
+  border-radius: 6px;
+  color: var(--light-gray);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .topbar { padding: 14px 18px; gap: 12px; }
+  .brand-name { display: none; }
+  .clock { display: none; }
+  .chip-nav { padding: 10px 18px; }
+  .hero { padding: 48px 18px 36px; }
+  #sections { padding: 0 18px 32px; }
+  .card-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+}

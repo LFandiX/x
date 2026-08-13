@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal — Pusat Akses</title>
+
+<!--
+  =====================================================================
+  FONT KUSTOM (untuk diganti nanti)
+  =====================================================================
+  Saat ini memakai Google Fonts (Space Grotesk untuk judul, Inter untuk
+  teks) sebagai plaseholder. Kalau font kustom kamu sudah siap dalam
+  bentuk .zip (berisi .woff2 / .woff / .ttf):
+
+  1. Ekstrak zip-nya ke folder "fonts/" di sebelah file index.html ini.
+  2. Hapus baris <link> Google Fonts di bawah ini.
+  3. Isi blok @font-face di file style.css bagian paling atas (sudah
+     disiapkan, tinggal isi src: url(...) dan font-weight yang sesuai).
+  4. Ganti nilai --font-display dan --font-body di :root supaya
+     memakai nama font barumu.
+  =====================================================================
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">P</span>
+    <span class="brand-name">Portal</span>
+  </div>
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="7"></circle>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+    </svg>
+    <input id="searchInput" type="text" placeholder="Cari aplikasi atau situs…" autocomplete="off">
+  </div>
+  <div class="clock" id="clock">--:--</div>
+</header>
+
+<nav class="chip-nav" id="chipNav"></nav>
+
+<main>
+  <section class="hero">
+    <div class="hero-orb" aria-hidden="true"></div>
+    <p class="hero-eyebrow">Pusat akses pribadi</p>
+    <h1 class="hero-title">Ke mana hari<br>ini, <span class="grad-text">Naufal</span>?</h1>
+    <p class="hero-sub">Semua aplikasi dan situs yang sering kamu pakai, dikelompokkan dan satu klik saja.</p>
+  </section>
+
+  <div id="sections"></div>
+
+  <p class="empty-state" id="emptyState" hidden>Tidak ada yang cocok dengan pencarianmu. Coba kata kunci lain.</p>
+</main>
+
+<footer class="foot">
+  <span>Sunting daftar aplikasi di <code>app-data.js</code></span>
+</footer>
+
+<script src="app-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
